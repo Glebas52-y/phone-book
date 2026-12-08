@@ -2,6 +2,7 @@
 
 import json
 
+
 def load_contacts():
     """Загружает контакты из файла contacts.json.
     Если файл не найден, возвращает пустой список."""
@@ -24,7 +25,7 @@ def save_contacts(contacts):
 
 def search_by_name(contacts, name):
     """Ищет и выводит контакты с указанным именем."""
-    if name.strip()=="":
+    if name.strip() == "":
         raise ValueError("Имя контакта не может быть пустым")
 
     found = False
@@ -46,8 +47,8 @@ def search_by_number(contacts, number):
     found = False
 
     for contact in contacts:
-        for telef in contact["телефоны"]:
-            if telef["номер"] == number:
+        for phone in contact["телефоны"]:
+            if phone["номер"] == number:
                 found = True
                 print(contact)
 
@@ -55,9 +56,9 @@ def search_by_number(contacts, number):
         print("Номер телефона не найден")
 
 
-def add_contact(contacts, name, opis, number):
+def add_contact(contacts, name, description, number):
     """Проверяет данные и добавляет новый контакт."""
-    if not name.strip() or not opis.strip() or not number.strip():
+    if not name.strip() or not description.strip() or not number.strip():
         raise ValueError("Все поля должны быть заполнены")
 
     if not number.isdigit():
@@ -65,21 +66,21 @@ def add_contact(contacts, name, opis, number):
 
     new_contact = {
         "имя": name,
-        "телефоны":
-            [
-                {
-                    "описание": opis,
-                    "номер": number}
-            ]
-    }
-    for a in contacts:
-        if a["имя"] == name:
-            www = {
-                "описание": opis,
-                "номер": number
+        "телефоны": [
+            {
+                "описание": description,
+                "номер": number,
             }
+        ],
+    }
 
-            a["телефоны"].append(www)
+    for contact in contacts:
+        if contact["имя"] == name:
+            new_phone = {
+                "описание": description,
+                "номер": number,
+            }
+            contact["телефоны"].append(new_phone)
             save_contacts(contacts)
             return
 
@@ -108,18 +109,18 @@ def delete_contact(contacts, name):
         print("Контакт не найден")
 
 
-def delete_phone(contacts, name, opis):
+def delete_phone(contacts, name, description):
     """Удаляет телефон по имени контакта и описанию телефона."""
-    if not name.strip() or not opis.strip():
+    if not name.strip() or not description.strip():
         raise ValueError("Имя и описание не могут быть пустыми")
 
     found = False
 
     for contact in contacts:
         if contact["имя"] == name:
-            for telef in contact["телефоны"][:]:
-                if telef["описание"] == opis:
-                    contact["телефоны"].remove(telef)
+            for phone in contact["телефоны"][:]:
+                if phone["описание"] == description:
+                    contact["телефоны"].remove(phone)
                     found = True
                     break
 
@@ -128,13 +129,16 @@ def delete_phone(contacts, name, opis):
         print("Телефон удалён!")
     else:
         print("Телефон не найден")
-def spiscont(contacts):
-    """jdsdf"""
+
+
+def show_contacts(contacts):
+    """Выводит список всех контактов."""
     for contact in contacts:
         print(contact)
 
+
 def main():
-    """qdksklaek"""
+    """Запускает главное меню телефонного справочника."""
     try:
         contacts = load_contacts()
     except ValueError as error:
@@ -148,7 +152,7 @@ def main():
         print("3 - Добавить контакт")
         print("4 - Удалить контакт по имени")
         print("5 - Удалить номер телефона")
-        print("6- Вывести список контактов")
+        print("6 - Вывести список контактов")
         print("0 - Выход")
 
         choice = input("Выберите действие: ")
@@ -164,10 +168,9 @@ def main():
 
             elif choice == "3":
                 name = input("Введите имя контакта: ")
-                opis = input("Введите описание телефона: ")
+                description = input("Введите описание телефона: ")
                 number = input("Введите номер телефона: ")
-
-                add_contact(contacts, name, opis, number)
+                add_contact(contacts, name, description, number)
 
             elif choice == "4":
                 name = input("Введите имя контакта: ")
@@ -175,17 +178,16 @@ def main():
 
             elif choice == "5":
                 name = input("Введите имя контакта: ")
-                opis = input("Введите описание телефона: ")
-
-                delete_phone(contacts, name, opis)
+                description = input("Введите описание телефона: ")
+                delete_phone(contacts, name, description)
 
             elif choice == "0":
                 save_contacts(contacts)
                 print("Программа завершена.")
                 break
-            elif choice == "6":
-                spiscont(contacts)
 
+            elif choice == "6":
+                show_contacts(contacts)
 
             else:
                 print("Такого пункта меню нет")
@@ -194,4 +196,5 @@ def main():
             print(f"Ошибка: {error}")
 
 
-main()
+if __name__ == "__main__":
+    main()
