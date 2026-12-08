@@ -31,9 +31,9 @@ def search_by_name(contacts, name):
     found = False
 
     for contact in contacts:
-        if contact["имя"] == name:
+        if contact["имя"].lower() == name.strip().lower():
             found = True
-            print(contact)
+            print_contact(contact)
 
     if not found:
         print("Контакт не найден")
@@ -50,7 +50,7 @@ def search_by_number(contacts, number):
         for phone in contact["телефоны"]:
             if phone["номер"] == number:
                 found = True
-                print(contact)
+                print_contact(contact)
 
     if not found:
         print("Номер телефона не найден")
@@ -131,6 +131,14 @@ def delete_phone(contacts, name, description):
     else:
         print("Телефон не найден")
 
+def print_contact(contact):
+    """Красиво выводит контакт и его номера."""
+    print(f"\nИмя: {contact['имя']}")
+    if not contact["телефоны"]:
+        print("  Телефоны: нет")
+    else:
+        for phone in contact["телефоны"]:
+            print(f"  - {phone['описание']}: {phone['номер']}")
 
 def show_contacts(contacts):
     """Выводит список всех контактов."""
@@ -138,7 +146,7 @@ def show_contacts(contacts):
         print("Список контактов пуст")
         return
     for contact in contacts:
-        print(contact)
+        print_contact(contact)
 
 
 def main():
