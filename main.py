@@ -82,6 +82,7 @@ def add_contact(contacts, name, description, number):
             }
             contact["телефоны"].append(new_phone)
             save_contacts(contacts)
+            print("Номер добавлен к существующему контакту")
             return
 
     contacts.append(new_contact)
@@ -133,6 +134,9 @@ def delete_phone(contacts, name, description):
 
 def show_contacts(contacts):
     """Выводит список всех контактов."""
+    if not contacts:
+        print("Список контактов пуст")
+        return
     for contact in contacts:
         print(contact)
 
